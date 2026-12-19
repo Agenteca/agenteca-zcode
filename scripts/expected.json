@@ -1,0 +1,13 @@
+{
+  "name": "agenteca",
+  "tool": "zcode",
+  "skills": "plugins/agenteca/skills",
+  "manifests": [
+    "plugins/agenteca/.zcode-plugin/plugin.json"
+  ],
+  "marketplace": "marketplace.json",
+  "mcp": [
+    "plugins/agenteca/.mcp.json",
+    "url"
+  ]
+}
