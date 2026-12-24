@@ -26,7 +26,7 @@ Plugin skills can be named after the plugin: if `/hub` is not found, use `/agent
 Nothing here is hidden; this section lists all of it.
 
 - **It connects to one remote MCP server, which only reads.** Searching and reading packages goes through the Agenteca MCP server at `https://agenteca.org/mcp` (`catalog_search`, `package_info`, `catalog_uses`, `catalog_packs`). Nothing is started on your computer for that.
-- **It runs `ahub` only to install, update or remove, and only with your approval.** The skill has ZCode run `npx -y @agenteca/cli@0.8.1 …` (with `--tool zcode` to install) in your project: `npx` downloads that exact version of [`@agenteca/cli`](https://github.com/Agenteca/agenteca-cli) and `@agenteca/core` from npm (open source, Apache-2.0). The skill first shows the plan (`--dry-run`) and applies it only after you agree.
+- **It runs `ahub` only to install, update or remove, and only with your approval.** The skill has ZCode run `npx -y @agenteca/cli@0.8.2 …` (with `--tool zcode` to install) in your project: `npx` downloads that exact version of [`@agenteca/cli`](https://github.com/Agenteca/agenteca-cli) and `@agenteca/core` from npm (open source, Apache-2.0). The skill first shows the plan (`--dry-run`) and applies it only after you agree.
 - **It fetches the git repositories of the packages you install.** `ahub` clones them with `git`. No code from a package is executed during installation.
 - **It writes files in your project, after you agree.** Installing a package writes that package's agents, skills, commands, hooks and MCP server entries where ZCode reads them, plus `apm.yml` and `apm.lock.yaml`. Every write is listed in a plan first, and a file you edited by hand is never overwritten without a separate agreement. What ZCode cannot receive is listed as a warning, never guessed.
 - **What it sends, and to whom.** The hosted MCP server receives your searches and the names of the packages you read. `ahub` contacts npm, the git hosts of the packages you install and the Agenteca catalog; after you install or update a package listed there, it tells the catalog the package name, its version and the target tool, to count installs: no identifier, no IP address kept, nothing about your project. The first time, it explains this and sends nothing. To turn it off: `ahub config set install-count off` (or `DO_NOT_TRACK=1`). Details: [agenteca.org/privacy](https://agenteca.org/privacy).
@@ -46,7 +46,7 @@ Each package is scanned before installation (invisible Unicode, download-and-exe
 
 ## Status
 
-Version 0.1.3. Searching and reading go through `https://agenteca.org/mcp`; installing runs `@agenteca/cli` 0.8.1, which supports ZCode (`--tool zcode`). Checked: the manifests follow the ZCode documentation of 2026-12-19, and `scripts/validate.mjs` passes. Not checked: ZCode was not installed on the development machine, so loading the plugin and calling the skill have not been tried in the tool.
+Version 0.1.4. Searching and reading go through `https://agenteca.org/mcp`; installing runs `@agenteca/cli` 0.8.2, which supports ZCode (`--tool zcode`). Checked: the manifests follow the ZCode documentation of 2026-12-19, and `scripts/validate.mjs` passes. Not checked: ZCode was not installed on the development machine, so loading the plugin and calling the skill have not been tried in the tool.
 
 ## Development
 
